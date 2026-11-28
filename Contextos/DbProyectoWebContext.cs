@@ -20,6 +20,8 @@ public partial class DbProyectoWebContext : DbContext
 
     public virtual DbSet<Propietario> Propietarios { get; set; }
 
+    public virtual DbSet<Trabajadore> Trabajadores { get; set; }
+
     public virtual DbSet<Vehiculo> Vehiculos { get; set; }
 
     public virtual DbSet<VerIngreso> VerIngresos { get; set; }
@@ -30,6 +32,7 @@ public partial class DbProyectoWebContext : DbContext
 
     public virtual DbSet<VerVehiculosPropietario> VerVehiculosPropietarios { get; set; }
 
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Ingreso>(entity =>
@@ -39,7 +42,6 @@ public partial class DbProyectoWebContext : DbContext
             entity.Property(e => e.IdSalida).HasColumnName("idSalida");
             entity.Property(e => e.FechaSalida)
                 .HasComment("Fecha")
-                .HasColumnType("date")
                 .HasDefaultValueSql("(CONVERT([date],getdate()))", "DEFAULT_Ingresos_fechaSalida")
                 .HasColumnName("fechaSalida");
             entity.Property(e => e.HoraSalida)
@@ -47,12 +49,20 @@ public partial class DbProyectoWebContext : DbContext
                 .HasDefaultValueSql("(CONVERT([time],getdate()))", "DEFAULT_Ingresos_horaSalida")
                 .HasColumnName("horaSalida");
             entity.Property(e => e.IdUsuario)
-                .HasMaxLength(100)
+                .HasMaxLength(256)
                 .HasComment("Mail del usuario que salio con el vehiculo")
                 .HasColumnName("idUsuario");
             entity.Property(e => e.PlacasVehiculo)
+                .HasMaxLength(7)
+                .IsUnicode(false)
+                .IsFixedLength()
                 .HasComment("Placas del vehiculo de salida")
                 .HasColumnName("placasVehiculo");
+
+            entity.HasOne(d => d.PlacasVehiculoNavigation).WithMany(p => p.Ingresos)
+                .HasForeignKey(d => d.PlacasVehiculo)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Ingresos_Vehiculos");
         });
 
         modelBuilder.Entity<Propietario>(entity =>
@@ -83,6 +93,31 @@ public partial class DbProyectoWebContext : DbContext
                 .HasColumnName("SNombre_Propietario");
         });
 
+        modelBuilder.Entity<Trabajadore>(entity =>
+        {
+            entity.HasKey(e => e.CurpTrabajador);
+
+            entity.Property(e => e.CurpTrabajador)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("CURP_Trabajador");
+            entity.Property(e => e.CorreoTrabajador)
+                .HasMaxLength(50)
+                .HasColumnName("Correo_Trabajador");
+            entity.Property(e => e.MapellidoTrabajador)
+                .HasMaxLength(50)
+                .HasColumnName("MApellido_Trabajador");
+            entity.Property(e => e.PapellidoTrabajador)
+                .HasMaxLength(50)
+                .HasColumnName("PApellido_Trabajador");
+            entity.Property(e => e.PnombreTrabajador)
+                .HasMaxLength(50)
+                .HasColumnName("PNombre_Trabajador");
+            entity.Property(e => e.SnombreTrabajador)
+                .HasMaxLength(50)
+                .HasColumnName("SNombre_Trabajador");
+        });
+
         modelBuilder.Entity<Vehiculo>(entity =>
         {
             entity.HasKey(e => e.PlacaVehiculo);
@@ -92,7 +127,7 @@ public partial class DbProyectoWebContext : DbContext
                 .IsDescending();
 
             entity.Property(e => e.PlacaVehiculo)
-                .HasMaxLength(6)
+                .HasMaxLength(7)
                 .IsUnicode(false)
                 .IsFixedLength()
                 .HasColumnName("Placa_Vehiculo");
@@ -146,16 +181,14 @@ public partial class DbProyectoWebContext : DbContext
             entity.Property(e => e.Descripcion)
                 .HasMaxLength(122)
                 .IsUnicode(false);
-            entity.Property(e => e.FechaSalida)
-                .HasColumnType("datetime")
-                .HasColumnName("fechaSalida");
+            entity.Property(e => e.FechaSalida).HasColumnName("fechaSalida");
             entity.Property(e => e.HoraSalida).HasColumnName("horaSalida");
             entity.Property(e => e.NombreCompleto).HasMaxLength(203);
             entity.Property(e => e.NumeroSerie)
                 .HasMaxLength(50)
                 .IsUnicode(false);
             entity.Property(e => e.Placas)
-                .HasMaxLength(6)
+                .HasMaxLength(7)
                 .IsUnicode(false)
                 .IsFixedLength();
             entity.Property(e => e.Tipo)
@@ -190,6 +223,10 @@ public partial class DbProyectoWebContext : DbContext
             entity.Property(e => e.Descripcion)
                 .HasMaxLength(122)
                 .IsUnicode(false);
+            entity.Property(e => e.Estatus)
+                .HasMaxLength(10)
+                .IsUnicode(false)
+                .IsFixedLength();
             entity.Property(e => e.NumeroSerie)
                 .HasMaxLength(50)
                 .IsUnicode(false);
@@ -219,6 +256,10 @@ public partial class DbProyectoWebContext : DbContext
             entity.Property(e => e.Descripcion)
                 .HasMaxLength(122)
                 .IsUnicode(false);
+            entity.Property(e => e.Estatus)
+                .HasMaxLength(10)
+                .IsUnicode(false)
+                .IsFixedLength();
             entity.Property(e => e.NombreCompleto).HasMaxLength(203);
             entity.Property(e => e.NumeroSerie)
                 .HasMaxLength(50)

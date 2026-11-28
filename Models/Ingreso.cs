@@ -26,4 +26,6 @@ public partial class Ingreso
     public TimeOnly HoraSalida { get; set; }
 
     public long IdSalida { get; set; }
+
+    public virtual Vehiculo PlacasVehiculoNavigation { get; set; } = null!;
 }

@@ -19,7 +19,7 @@ public partial class VerIngreso
 
     public string Tipo { get; set; } = null!;
 
-    public DateTime FechaSalida { get; set; }
+    public DateOnly FechaSalida { get; set; }
 
     public TimeOnly HoraSalida { get; set; }
 }
