@@ -494,3 +494,176 @@ select option {
     padding: 10px;
 }
 
+/* 9. Historial de Accesos y Filtros */
+.filtros-accesos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 0 auto 28px auto;
+    max-width: 900px;
+    width: 100%;
+    justify-content: center;
+    align-items: flex-end;
+    box-sizing: border-box;
+}
+
+.filtro-grupo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    flex: 1;
+    min-width: 220px;
+}
+
+.filtro-grupo label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e0f2fe;
+    letter-spacing: 0.4px;
+}
+
+.filtro-grupo .buscador-input {
+    width: 100%;
+    min-width: 0;
+}
+
+input[type="date"].buscador-input {
+    color-scheme: dark;
+}
+
+.filtro-acciones {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.mensaje-estado {
+    font-weight: 600;
+    text-align: center;
+    display: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 0 auto 20px auto;
+    max-width: 900px;
+    box-sizing: border-box;
+}
+
+.mensaje-estado--error {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #fecaca;
+    border: 1px solid #ef4444;
+}
+
+.mensaje-estado--info {
+    background-color: rgba(0, 212, 255, 0.15);
+    color: #e0f2fe;
+    border: 1px solid rgba(0, 212, 255, 0.45);
+}
+
+.acceso-card {
+    background-color: rgba(4, 29, 54, 0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    border-radius: 14px;
+    padding: 24px;
+    width: 320px;
+    max-width: 100%;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35), 0 0 15px rgba(0, 212, 255, 0.2);
+    color: #ffffff;
+    box-sizing: border-box;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.acceso-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 212, 255, 0.85);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(0, 212, 255, 0.4);
+}
+
+.acceso-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px solid rgba(0, 212, 255, 0.5);
+    padding-bottom: 10px;
+}
+
+.acceso-placa {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #00d4ff;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+}
+
+.acceso-tipo-badge {
+    background-color: rgba(0, 212, 255, 0.16);
+    color: #bae6fd;
+    border: 1px solid rgba(0, 212, 255, 0.45);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.acceso-fecha-hora {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.acceso-dato-pill {
+    flex: 1;
+    min-width: 115px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(0, 212, 255, 0.22);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.acceso-etiqueta {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.acceso-valor {
+    font-size: 0.96rem;
+    color: #f8fafc;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.acceso-valor-mono {
+    font-family: Consolas, monospace;
+    letter-spacing: 0.5px;
+}
+
+.acceso-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.acceso-card hr {
+    border: none;
+    border-top: 1px solid rgba(0, 212, 255, 0.3);
+    margin: 4px 0;
+}
+
+

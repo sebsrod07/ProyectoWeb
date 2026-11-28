@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Historial de Accesos - ESCOMotos</title>
+    <link rel="stylesheet" href="../CSS/home.css?v=2" />
+  </head>
+  <body data-modo="general">
+    <div class="layout-principal">
+      <div class="contenido-principal">
+        <h1>Historial de Accesos</h1>
+
+        <form id="formFiltrosAccesos" class="filtros-accesos" autocomplete="off">
+          <div class="filtro-grupo">
+            <label for="filtroCurp">Buscar por CURP:</label>
+            <input
+              type="text"
+              id="filtroCurp"
+              class="buscador-input"
+              maxlength="18"
+              placeholder="Ej: ABCD010203HDFXYZ01"
+              style="text-transform: uppercase;"
+            />
+          </div>
+
+          <div class="filtro-grupo">
+            <label for="filtroFecha">Buscar por Fecha:</label>
+            <input type="date" id="filtroFecha" class="buscador-input" />
+          </div>
+
+          <div class="filtro-acciones">
+            <button type="submit" class="btn-cyber" id="btnBuscar">
+              Buscar
+              <span class="btn-cyber-border"></span>
+            </button>
+            <button type="button" class="btn-cyber" id="btnLimpiar">
+              Limpiar
+              <span class="btn-cyber-border"></span>
+            </button>
+          </div>
+        </form>
+
+        <p id="mensajeEstado" class="mensaje-estado" role="status"></p>
+
+        <section class="seccion-gestion">
+          <h2>
+            Registros de Acceso
+            <span id="contadorAccesos" class="badge-estatus badge-alta">0</span>
+          </h2>
+          <p class="subtitulo-seccion">
+            Consulta los ingresos y salidas registrados en el sistema. Filtra por CURP y/o fecha.
+          </p>
+
+          <p id="estadoCarga">Cargando historial de accesos...</p>
+
+          <div id="gridAccesos" class="vehiculos-grid"></div>
+        </section>
+      </div>
+
+      <aside class="sidebar-derecho">
+        <h2>OPCIONES</h2>
+        <button type="button" class="btn-cyber btn-sidebar" id="btnRecargarSidebar">
+          Actualizar Lista
+          <span class="btn-cyber-border"></span>
+        </button>
+        <button type="button" class="btn-cyber btn-sidebar" id="btnRegresar">
+          Regresar
+          <span class="btn-cyber-border"></span>
+        </button>
+        <button type="button" class="btn-cyber btn-sidebar" id="btnCerrarSesion">
+          Cerrar Sesión
+          <span class="btn-cyber-border"></span>
+        </button>
+      </aside>
+    </div>
+
+    <script src="../JS/Accesos.js?v=2"></script>
+  </body>
+</html>
