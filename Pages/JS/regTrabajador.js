@@ -30,7 +30,7 @@ document.getElementById("Registro").addEventListener("submit", async function (e
     });
 
     try {
-        const res = await fetch(`/api/registerTrabajador?rol=${encodeURIComponent(rol)}`, {
+        const res = await fetch(`${API_BASE_URL}/api/registerTrabajador?rol=${encodeURIComponent(rol)}`, {
             method: "POST",
             credentials: "include",
             headers: {

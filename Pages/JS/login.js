@@ -7,7 +7,7 @@ document.getElementById("loginForm").addEventListener("submit", async function (
     const password = document.getElementById("password").value;
 
     try {
-        const res = await fetch("/api/login", {
+        const res = await fetch(`${API_BASE_URL}/api/login`, {
             method: "POST",
             credentials: "include",
             headers: { "Content-Type": "application/json" },

@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 1. Lógica de cierre de sesión (igual que en Home)
     document.getElementById("btnCerrarSesion").addEventListener("click", async () => {
         try {
-            await fetch("/api/logout", { method: "POST", credentials: "include" });
+            await fetch(`${API_BASE_URL}/api/logout`, { method: "POST", credentials: "include" });
         } catch (err) {
             console.error("Error al salir", err);
         } finally {
@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
         divResultado.textContent = "Validando código...";
 
         try {
-            const res = await fetch("/validar-acceso", {
+            const res = await fetch(`${API_BASE_URL}/validar-acceso`, {
                 method: "POST",
                 credentials: "include", // Envía la cookie JWT del guardia
                 headers: {

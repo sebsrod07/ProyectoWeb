@@ -43,6 +43,10 @@
           Gestión Vehicular
           <span class="btn-cyber-border"></span>
         </button>
+        <button type="button" class="btn-cyber btn-sidebar" onclick="sessionStorage.setItem('origenVehiculos', 'HomeAdmin.html'); window.location.href='Vehiculos.html'">
+          Ver Vehículos
+          <span class="btn-cyber-border"></span>
+        </button>
         <button type="button" class="btn-cyber btn-sidebar" onclick="window.location.href='check.html'">
           Validar Acceso
           <span class="btn-cyber-border"></span>
@@ -58,10 +62,11 @@
       </aside>
     </div>
 
+    <script src="../JS/config.js?v=1"></script>
     <script>
       document.getElementById("btnCerrarSesion").addEventListener("click", async () => {
         try {
-          await fetch("/api/logout", { method: "POST", credentials: "include" });
+          await fetch(`${API_BASE_URL}/api/logout`, { method: "POST", credentials: "include" });
         } catch (err) {
           console.error("Error al salir", err);
         } finally {

@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 1. Cierre de sesión
     document.getElementById("btnCerrarSesion").addEventListener("click", async () => {
         try {
-            await fetch("/api/logout", { method: "POST", credentials: "include" });
+            await fetch(`${API_BASE_URL}/api/logout`, { method: "POST", credentials: "include" });
         } catch (err) {
             console.error("Error al cerrar sesión:", err);
         } finally {
@@ -42,8 +42,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
             const [resBajas, resAltas] = await Promise.all([
-                fetch("/getVehiculos?estatus=BAJA", { method: "GET", credentials: "include" }),
-                fetch("/getVehiculos?estatus=ALTA", { method: "GET", credentials: "include" })
+                fetch(`${API_BASE_URL}/api/vehiculos?estatus=BAJA`, { method: "GET", credentials: "include" }),
+                fetch(`${API_BASE_URL}/api/vehiculos?estatus=ALTA`, { method: "GET", credentials: "include" })
             ]);
 
             if (resBajas.status === 401 || resAltas.status === 401 || resBajas.status === 403 || resAltas.status === 403) {
@@ -113,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 statusAccion.textContent = "Procesando alta...";
 
                 try {
-                    const res = await fetch(`/altaVehiculo?placa=${encodeURIComponent(v.placas.trim())}`, {
+                    const res = await fetch(`${API_BASE_URL}/altaVehiculo?placa=${encodeURIComponent(v.placas.trim())}`, {
                         method: "POST",
                         credentials: "include"
                     });
@@ -189,7 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 statusAccion.textContent = "Procesando baja...";
 
                 try {
-                    const res = await fetch(`/bajaVehiculo?placa=${encodeURIComponent(v.placas.trim())}`, {
+                    const res = await fetch(`${API_BASE_URL}/bajaVehiculo?placa=${encodeURIComponent(v.placas.trim())}`, {
                         method: "POST",
                         credentials: "include"
                     });

@@ -1,6 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
     const modo = document.body.dataset.modo === "usuario" ? "usuario" : "general";
-    const endpointBase = modo === "usuario" ? "/Ingresos/usuario" : "/Ingresos";
+    const endpointBase = modo === "usuario"
+        ? `${API_BASE_URL}/Ingresos/usuario`
+        : `${API_BASE_URL}/Ingresos`;
 
     const formFiltros = document.getElementById("formFiltrosAccesos");
     const inputCurp = document.getElementById("filtroCurp");
@@ -24,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     btnCerrarSesion.addEventListener("click", async () => {
         try {
-            await fetch("/api/logout", { method: "POST", credentials: "include" });
+            await fetch(`${API_BASE_URL}/api/logout`, { method: "POST", credentials: "include" });
         } catch (err) {
             console.error("Error cerrando sesión en el servidor:", err);
         } finally {

@@ -21,7 +21,7 @@ document.getElementById("Registro").addEventListener("submit", async function (e
     delete data.nombres;
 
     try {
-        const res = await fetch("/api/register", {
+        const res = await fetch(`${API_BASE_URL}/api/register`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
