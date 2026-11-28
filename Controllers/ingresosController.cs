@@ -153,11 +153,11 @@ public class IngresosController:ControllerBase
             EXEC crearIngreso @placa = {placa},
             @mailConductor={propietario}");
             await dbD.SaveChangesAsync();
-            return Ok("Acceso Creado Correctamente");
+            return Created();
         }   
         catch (System.Security.Cryptography.CryptographicException)
         {
-            return BadRequest("Código de acceso inválido o corrupto.");
+            return Unauthorized("Código de acceso inválido o corrupto.");
         }
         catch(Exception ex)
         {
