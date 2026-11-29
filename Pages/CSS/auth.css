@@ -261,3 +261,65 @@ button:active,
     font-weight: 600;
     white-space: pre-line;
 }
+
+/* Botón nativo ver/ocultar contraseña */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 2.75rem;
+}
+
+.password-wrapper input::-ms-reveal,
+.password-wrapper input::-ms-clear {
+    display: none;
+}
+
+button.btn-toggle-password {
+    position: absolute;
+    right: 0.45rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.1rem;
+    height: 2.1rem;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #4b5563;
+    box-shadow: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+button.btn-toggle-password::before,
+button.btn-toggle-password::after {
+    display: none;
+}
+
+button.btn-toggle-password:hover {
+    color: #041d36;
+    background-color: rgba(0, 212, 255, 0.16);
+    box-shadow: none;
+    border-color: transparent;
+    transform: translateY(-50%);
+}
+
+button.btn-toggle-password:active {
+    transform: translateY(-50%);
+}
+
+button.btn-toggle-password svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    display: block;
+    pointer-events: none;
+}
