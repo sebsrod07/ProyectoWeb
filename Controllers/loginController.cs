@@ -42,7 +42,6 @@ public class LoginController:ControllerBase
             };
             Response.Cookies.Append("jwtToken", token, cookieOption);
 
-            // 1. Obtenemos los roles del usuario desde ASP.NET Identity
             var roles = await userManager.GetRolesAsync(user);
 
             // 2. Evaluamos por jerarquía qué vista le corresponde

@@ -6,13 +6,22 @@ document.getElementById("Registro").addEventListener("submit", async function (e
 
     const formData = new FormData(e.target);
     const data = Object.fromEntries(formData.entries());
+
+    if (typeof data.RFC === "string" && data.RFC.trim() === "") {
+        data.RFC = null;
+    }
+
     Object.keys(data).forEach(key => {
-          if (typeof data[key] === "string") {
-              data[key] = data[key].trim().toUpperCase();
-          }
+        if (typeof data[key] === "string" && key !== "email" && key !== "password") {
+            data[key] = data[key].trim().toUpperCase();
+        }
     });
+
+    if (typeof data.email === "string") {
+        data.email = data.email.trim();
+    }
     
-    const nombresArray = data.nombres.trim().split(" ");
+    const nombresArray = data.nombres.trim().split(/\s+/);
     
     data.primerNombre = nombresArray[0];
     
