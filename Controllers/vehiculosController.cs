@@ -173,6 +173,7 @@ public class vehiculosController : ControllerBase
                         .Where(p => p.Correo == correo)
                         .Select(a => a.Curp)
                         .FirstOrDefaultAsync();
+            query=query.Where(v=>v.Curp==CURP);
             if(string.IsNullOrEmpty(CURP))
                 throw new Exception("Algo salio mal al obtener el CURP asociado a esta cuente\nIntentalo de nuevo mas tarde");
 
