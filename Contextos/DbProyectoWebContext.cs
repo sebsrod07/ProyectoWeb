@@ -36,6 +36,10 @@ public partial class DbProyectoWebContext : DbContext
 
     public virtual DbSet<VerVehiculosPropietario> VerVehiculosPropietarios { get; set; }
 
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
+        => optionsBuilder.UseSqlServer("Data Source=proyectoweb.database.windows.net;Initial Catalog=DB_ProyectoWeb;Persist Security Info=True;User ID=c4m1ock;Password=lolalaloca413&;Pooling=False;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=True");
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Ingreso>(entity =>
@@ -43,6 +47,10 @@ public partial class DbProyectoWebContext : DbContext
             entity.HasKey(e => e.IdSalida);
 
             entity.Property(e => e.IdSalida).HasColumnName("idSalida");
+            entity.Property(e => e.CurpAutorizador)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("CURP_Autorizador");
             entity.Property(e => e.FechaSalida)
                 .HasComment("Fecha")
                 .HasDefaultValueSql("(CONVERT([date],getdate()))", "DEFAULT_Ingresos_fechaSalida")
@@ -62,6 +70,10 @@ public partial class DbProyectoWebContext : DbContext
                 .HasComment("Placas del vehiculo de salida")
                 .HasColumnName("placasVehiculo");
 
+            entity.HasOne(d => d.CurpAutorizadorNavigation).WithMany(p => p.Ingresos)
+                .HasForeignKey(d => d.CurpAutorizador)
+                .HasConstraintName("FK_Ingresos_Trabajadoresr");
+
             entity.HasOne(d => d.PlacasVehiculoNavigation).WithMany(p => p.Ingresos)
                 .HasForeignKey(d => d.PlacasVehiculo)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -77,7 +89,7 @@ public partial class DbProyectoWebContext : DbContext
                 .IsUnicode(false)
                 .HasColumnName("CURP_Propietario");
             entity.Property(e => e.CorreoPropietario)
-                .HasMaxLength(50)
+                .HasMaxLength(256)
                 .HasColumnName("Correo_Propietario");
             entity.Property(e => e.MapellidoPropietario)
                 .HasMaxLength(50)
@@ -107,7 +119,7 @@ public partial class DbProyectoWebContext : DbContext
                 .IsUnicode(false)
                 .HasColumnName("CURP_Trabajador");
             entity.Property(e => e.CorreoTrabajador)
-                .HasMaxLength(50)
+                .HasMaxLength(256)
                 .HasColumnName("Correo_Trabajador");
             entity.Property(e => e.MapellidoTrabajador)
                 .HasMaxLength(50)
@@ -182,6 +194,7 @@ public partial class DbProyectoWebContext : DbContext
                 .HasNoKey()
                 .ToView("verIngresos");
 
+            entity.Property(e => e.Autorizador).HasMaxLength(203);
             entity.Property(e => e.Curp)
                 .HasMaxLength(50)
                 .IsUnicode(false)

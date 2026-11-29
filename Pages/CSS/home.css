@@ -666,4 +666,110 @@ input[type="date"].buscador-input {
     margin: 4px 0;
 }
 
+.acceso-autorizador {
+    margin-top: auto;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: rgba(34, 197, 94, 0.18);
+    border: 1px solid rgba(74, 222, 128, 0.55);
+    color: #86efac;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* 10. Tabla de Usuarios (una línea por usuario) */
+.tabla-usuarios-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    background-color: rgba(4, 29, 54, 0.72);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35), 0 0 15px rgba(0, 212, 255, 0.15);
+}
+
+.tabla-usuarios {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 820px;
+    text-align: left;
+    color: #ffffff;
+}
+
+.tabla-usuarios thead {
+    background-color: rgba(4, 29, 54, 0.96);
+    border-bottom: 2px solid rgba(0, 212, 255, 0.6);
+}
+
+.tabla-usuarios th {
+    padding: 15px 18px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #00d4ff;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.tabla-usuarios td {
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f1f5f9;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.tabla-usuarios tbody tr:hover {
+    background-color: rgba(0, 212, 255, 0.1);
+}
+
+.tabla-usuarios tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla-usuarios th:last-child,
+.tabla-usuarios td:last-child {
+    text-align: right;
+}
+
+.badge-rol {
+    display: inline-block;
+    background-color: rgba(0, 212, 255, 0.16);
+    color: #bae6fd;
+    border: 1px solid rgba(0, 212, 255, 0.45);
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.badge-rol-seguridad {
+    background-color: rgba(34, 197, 94, 0.2);
+    color: #bbf7d0;
+    border-color: rgba(74, 222, 128, 0.65);
+}
+
+.badge-rol-gestion {
+    background-color: rgba(234, 179, 8, 0.22);
+    color: #fef08a;
+    border-color: rgba(250, 204, 21, 0.65);
+}
+
+.badge-rol-admin {
+    background-color: rgba(168, 85, 247, 0.22);
+    color: #e9d5ff;
+    border-color: rgba(192, 132, 252, 0.65);
+}
+
+.btn-eliminar-usuario {
+    padding: 0.55rem 1rem !important;
+    font-size: 0.88rem !important;
+    white-space: nowrap;
+}
+
 

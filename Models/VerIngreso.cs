@@ -22,4 +22,6 @@ public partial class VerIngreso
     public DateOnly FechaSalida { get; set; }
 
     public TimeOnly HoraSalida { get; set; }
+
+    public string Autorizador { get; set; } = null!;
 }

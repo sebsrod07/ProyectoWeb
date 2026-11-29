@@ -140,6 +140,13 @@ public class IngresosController:ControllerBase
     {
         try
         {
+            var correo = User.Identity?.Name;
+            if (string.IsNullOrEmpty(correo))
+                return Unauthorized("El token no contiene la información del usuario.");
+            var CURP = await dbD.VerTrabajadores
+                        .Where(p => p.Correo == correo)
+                        .Select(a => a.Curp)
+                        .FirstOrDefaultAsync();
             string infoDesencriptada = _protector.Unprotect(codigoEscaneado);
             var partes = infoDesencriptada.Split('|');
             var placa = partes[0];
@@ -151,7 +158,8 @@ public class IngresosController:ControllerBase
             }
             await dbD.Database.ExecuteSqlInterpolatedAsync(@$"
             EXEC crearIngreso @placa = {placa},
-            @mailConductor={propietario}");
+            @mailConductor={propietario},
+            @curpA={CURP}");
             await dbD.SaveChangesAsync();
             return Ok("Acceso Creado Correctamente");
         }   

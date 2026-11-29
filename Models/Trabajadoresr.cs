@@ -18,4 +18,6 @@ public partial class Trabajadoresr
     public string CorreoTrabajador { get; set; } = null!;
 
     public string? RfcTrabajador { get; set; }
+
+    public virtual ICollection<Ingreso> Ingresos { get; set; } = new List<Ingreso>();
 }

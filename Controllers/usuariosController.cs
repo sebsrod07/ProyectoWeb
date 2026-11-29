@@ -35,10 +35,29 @@ public class UsuariosController:ControllerBase
                 query=query.Where(U=>U.Correo==mail);
             if(!string.IsNullOrEmpty(curp))
                 query=query.Where(U=>U.Curp==curp);
-            var usuarios=await query.ToListAsync();
-            if(usuarios.Count()==0)
+            var usuarios = await query.ToListAsync();
+            if (usuarios.Count == 0)
                 return NoContent();
-            return Ok(usuarios);
+
+            var resultado = new List<object>(usuarios.Count);
+            foreach (var u in usuarios)
+            {
+                var identityUser = await userManager.FindByEmailAsync(u.Correo);
+                var roles = identityUser is not null
+                    ? await userManager.GetRolesAsync(identityUser)
+                    : new List<string>();
+
+                resultado.Add(new
+                {
+                    u.Curp,
+                    u.Correo,
+                    u.NombreCompleto,
+                    u.Rfc,
+                    Rol = roles.Count > 0 ? string.Join(", ", roles) : "Sin rol"
+                });
+            }
+
+            return Ok(resultado);
         }
         catch (Exception ex)
         {
