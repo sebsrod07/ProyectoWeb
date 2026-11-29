@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mis Solicitudes - ESCOMotos</title>
+    <link rel="stylesheet" href="../CSS/home.css?v=3" />
+  </head>
+  <body data-modo="solicitudes">
+    <div class="layout-principal">
+      <div class="contenido-principal">
+        <h1>Mis Solicitudes de Registro / Baja</h1>
+
+        <form id="formFiltrosVehiculos" class="filtros-accesos" autocomplete="off">
+          <div class="filtro-grupo">
+            <label for="filtroPlaca">Buscar por Placa:</label>
+            <input
+              type="text"
+              id="filtroPlaca"
+              class="buscador-input"
+              placeholder="Ej: ABC-1234"
+              style="text-transform: uppercase;"
+            />
+          </div>
+
+          <div class="filtro-grupo">
+            <label for="filtroTipo">Tipo de Vehículo:</label>
+            <select id="filtroTipo">
+              <option value="">Todos</option>
+              <option value="SEDAN">SEDAN</option>
+              <option value="PICKUP">PICKUP</option>
+              <option value="MOTOCICLETA">MOTOCICLETA</option>
+              <option value="SUV">SUV</option>
+            </select>
+          </div>
+
+          <div class="filtro-acciones">
+            <button type="submit" class="btn-cyber" id="btnBuscar">
+              Buscar
+              <span class="btn-cyber-border"></span>
+            </button>
+            <button type="button" class="btn-cyber" id="btnLimpiar">
+              Limpiar
+              <span class="btn-cyber-border"></span>
+            </button>
+          </div>
+        </form>
+
+        <p id="mensajeEstado" class="mensaje-estado" role="status"></p>
+
+        <section class="seccion-gestion">
+          <h2>
+            Vehículos Dados de Baja / Pendientes
+            <span id="contadorVehiculos" class="badge-estatus badge-baja">0</span>
+          </h2>
+          <p class="subtitulo-seccion">
+            Vehículos registrados que actualmente se encuentran dados de baja o en espera de autorización.
+          </p>
+
+          <p id="estadoCarga">Cargando solicitudes...</p>
+          <div id="gridVehiculos" class="vehiculos-grid"></div>
+        </section>
+      </div>
+
+      <aside class="sidebar-derecho">
+        <h2>OPCIONES</h2>
+        <button type="button" class="btn-cyber btn-sidebar" onclick="window.location.href='Home.html'">
+          Mis Vehículos
+          <span class="btn-cyber-border"></span>
+        </button>
+        <button type="button" class="btn-cyber btn-sidebar" onclick="window.location.href='regVehiculo.html'">
+          Registrar un Vehiculo
+          <span class="btn-cyber-border"></span>
+        </button>
+        <button type="button" class="btn-cyber btn-sidebar" onclick="window.location.href='MisAccesos.html'">
+          Ver mis accesos
+          <span class="btn-cyber-border"></span>
+        </button>
+        <button type="button" class="btn-cyber btn-sidebar" id="btnCerrarSesion">
+          Cerrar Sesión
+          <span class="btn-cyber-border"></span>
+        </button>
+      </aside>
+    </div>
+
+    <script src="../JS/Vehiculos.js?v=3"></script>
+  </body>
+</html>

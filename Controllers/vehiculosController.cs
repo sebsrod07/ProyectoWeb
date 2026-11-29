@@ -105,8 +105,7 @@ public class vehiculosController : ControllerBase
     }
 
     [HttpGet]
-    [Route("/getVehiculos")]
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "usuario,Gestion,Admin")]
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "Gestion,Admin")]
     public async Task<IActionResult> getVehiculos(
         [FromQuery] string? estatus = null,
         [FromQuery] string? placa = null,
@@ -115,30 +114,14 @@ public class vehiculosController : ControllerBase
     {
         try
         {
-            var correo = User.Identity?.Name;
-            if (string.IsNullOrEmpty(correo))
-                return Unauthorized("El token no contiene la información del usuario.");
-
-            IQueryable<VerVehiculosPropietario> query = dbD.VerVehiculosPropietarios;
+            
+            var query = dbD.VerVehiculosPropietarios.AsQueryable();
 
             bool isGestionOrAdmin = User.IsInRole("Gestion") || User.IsInRole("Admin");
 
             if (!isGestionOrAdmin)
             {
-                var CURP = await dbD.VerPropietarios
-                    .Where(p => p.Correo == correo)
-                    .Select(a => a.Curp)
-                    .FirstOrDefaultAsync();
-
-                if (string.IsNullOrEmpty(CURP))
-                    return Ok(new List<VerVehiculosPropietario>());
-
-                query = query.Where(v => v.Curp == CURP);
-
-                if (string.IsNullOrWhiteSpace(estatus))
-                {
-                    query = query.Where(v => v.Estatus == "ALTA" || v.Estatus.Trim() == "ALTA");
-                }
+                
             }
 
             if (!string.IsNullOrWhiteSpace(estatus))
@@ -172,5 +155,56 @@ public class vehiculosController : ControllerBase
         {
             return BadRequest(ex.InnerException != null ? ex.InnerException.Message : ex.Message);
         }
+    }
+    [HttpGet("misVehiculos")]
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "usuario")]
+
+    public async Task<IActionResult> getVehiculosUsuario([FromQuery] string? estatus = null,
+        [FromQuery] string? placa = null,
+        [FromQuery] string? tipo = null)
+    {
+        try
+        {
+            var correo = User.Identity?.Name;
+            if (string.IsNullOrEmpty(correo))
+                return Unauthorized("El token no contiene la información del usuario.");
+            var query = dbD.VerVehiculosPropietarios.AsQueryable();
+            var CURP = await dbD.VerPropietarios
+                        .Where(p => p.Correo == correo)
+                        .Select(a => a.Curp)
+                        .FirstOrDefaultAsync();
+            query=query.Where(v=>v.Curp==CURP);
+            if(string.IsNullOrEmpty(CURP))
+                throw new Exception("Algo salio mal al obtener el CURP asociado a esta cuente\nIntentalo de nuevo mas tarde");
+
+            if (!string.IsNullOrWhiteSpace(estatus))
+            {
+                var estatusUpper = estatus.Trim().ToUpper();
+                query = query.Where(v => v.Estatus == estatusUpper || v.Estatus.Trim() == estatusUpper);
+            }
+
+            if (!string.IsNullOrWhiteSpace(placa))
+            {
+                var placaUpper = placa.Trim().ToUpper();
+                query = query.Where(v => v.Placas.Contains(placaUpper));
+            }
+            if (!string.IsNullOrWhiteSpace(tipo))
+            {
+                var tipoUpper = tipo.Trim().ToUpper();
+                query = query.Where(v => v.Tipo.ToUpper() == tipoUpper);
+            }
+
+            var vehiculos = await query.ToListAsync();
+            if(vehiculos.Count()==00)
+                return NoContent();
+            return Ok(vehiculos);
+        }
+        catch (Exception ex)
+        {
+
+            return BadRequest(ex.InnerException != null ? ex.InnerException.Message : ex.Message);     
+        }
+        
+        
     }
 }

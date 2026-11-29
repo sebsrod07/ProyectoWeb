@@ -42,8 +42,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
             const [resBajas, resAltas] = await Promise.all([
-                fetch("/getVehiculos?estatus=BAJA", { method: "GET", credentials: "include" }),
-                fetch("/getVehiculos?estatus=ALTA", { method: "GET", credentials: "include" })
+                fetch("/api/vehiculos?estatus=BAJA", { method: "GET", credentials: "include" }),
+                fetch("/api/vehiculos?estatus=ALTA", { method: "GET", credentials: "include" })
             ]);
 
             if (resBajas.status === 401 || resAltas.status === 401 || resBajas.status === 403 || resAltas.status === 403) {
