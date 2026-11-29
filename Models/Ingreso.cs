@@ -27,5 +27,9 @@ public partial class Ingreso
 
     public long IdSalida { get; set; }
 
+    public string? CurpAutorizador { get; set; }
+
+    public virtual Trabajadoresr? CurpAutorizadorNavigation { get; set; }
+
     public virtual Vehiculo PlacasVehiculoNavigation { get; set; } = null!;
 }

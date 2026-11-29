@@ -208,6 +208,11 @@ document.addEventListener("DOMContentLoaded", () => {
             card.appendChild(crearCampo("Propietario", item.nombreCompleto));
             card.appendChild(crearCampo("CURP", item.curp, true));
 
+            const autorizador = document.createElement("div");
+            autorizador.className = "acceso-autorizador";
+            autorizador.textContent = `Autorizó: ${item.autorizador || "-"}`;
+            card.appendChild(autorizador);
+
             fragment.appendChild(card);
         });
 
