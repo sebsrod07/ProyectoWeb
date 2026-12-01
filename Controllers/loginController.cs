@@ -26,12 +26,21 @@ public class LoginController:ControllerBase
         {
             var user = await userManager.FindByEmailAsync(account.Email);
             if (user is null)
-                return Unauthorized("Credenciales inválidas.");
+                return Unauthorized(new
+                {
+                    mensaje="Credencial no valida",
+                    clave="emailInvalido"
+                });
             
             var response = await signInManager.CheckPasswordSignInAsync(user, account.Password, lockoutOnFailure: false);
             if (!response.Succeeded)
-                return Unauthorized("Contraseña incorrecta.");
-
+                return Unauthorized(new{mensaje="Contraseña incorrecta.",clave="emailInvalido"});
+            if(!await userManager.IsEmailConfirmedAsync(user))
+                return Unauthorized(new
+                {
+                    mensaje="Tu Correo debe ser verificado para iniciar sesion",
+                    clave="sinVerificacion"
+                });
             var token = await jwtService.createJwt(user);
             var cookieOption = new CookieOptions
             {
