@@ -32,7 +32,7 @@ public class EmailSender : IEmailSender
         var client = new SendGridClient(apiKey);
         var msg = new SendGridMessage()
         {
-            From = new EmailAddress("rodriguezalvarezmichel20@gmail.com", "lolalaloca413&"),
+            From = new EmailAddress("rodriguezalvarezmichel20@gmail.com", "Verificación CAVA"),
             Subject = subject,
             PlainTextContent = message,
             HtmlContent = message
