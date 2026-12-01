@@ -15,8 +15,14 @@ document.getElementById("loginForm").addEventListener("submit", async function (
         });
 
         if (!res.ok) {
-            const errText = await res.text();
-            mensaje.textContent = errText || "No se pudo iniciar sesión.";
+            const errText = await res.json();
+            mensaje.textContent = errText.mensaje || "No se pudo iniciar sesión.";
+            if(errText.clave=="sinVerificacion")
+            {
+                setTimeout(() => {
+                    window.location.href = "enviarVerificacion.html";
+                }, 1500);
+            }
             return;
         }
 

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAVA - Enviar Correo de Verificación</title>
+  <link rel="stylesheet" href="../CSS/auth.css?v=2" />
+</head>
+<body>
+  <div class="auth-container">
+    <h1>CAVA</h1>
+    <h2>Verificar Cuenta</h2>
+
+    <form id="verificacionForm" autocomplete="on">
+      <p>
+        <label for="email">Ingresa el correo al cual enviar el correo de verificación</label><br />
+        <input type="email" id="email" name="email" placeholder="ejemplo@ipn.mx" required />
+      </p>
+      <p style="text-align: center; font-size: 0.95rem; color: #374151;">
+        ¿Tu cuenta ha sido verificada? <a href="login.html" style="color: #090979; font-weight: 600;">Inicia sesión</a>
+      </p>
+      <p>
+        <button type="submit" id="btnEnviar" class="btn-cyber">
+          Enviar correo de verificación
+          <span class="btn-cyber-border"></span>
+        </button>
+      </p>
+    </form>
+
+    <p id="mensaje" role="status"></p>
+  </div>
+
+  <script src="../JS/enviarVerificacion.js"></script>
+</body>
+</html>
