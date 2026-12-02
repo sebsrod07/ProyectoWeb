@@ -772,4 +772,191 @@ input[type="date"].buscador-input {
     white-space: nowrap;
 }
 
+/* 11. Gestión de Vehículo en Cápsula */
+.mensaje-estado--warning {
+    background-color: rgba(245, 158, 11, 0.2);
+    color: #fde68a;
+    border: 1px solid #f59e0b;
+}
+
+.mensaje-estado--success {
+    background-color: rgba(34, 197, 94, 0.2);
+    color: #bbf7d0;
+    border: 1px solid #22c55e;
+}
+
+.resultados-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 0 auto 24px auto;
+    max-width: 900px;
+}
+
+.resultado-chip {
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+}
+
+.vehiculo-capsula {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    border-radius: 28px;
+    background: rgba(4, 29, 54, 0.8);
+    backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(0, 212, 255, 0.45);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4), 0 0 24px rgba(0, 212, 255, 0.2);
+    text-align: left;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    box-sizing: border-box;
+}
+
+.vehiculo-capsula--editando {
+    border-color: #38bdf8;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 30px rgba(56, 189, 248, 0.42);
+}
+
+.capsula-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid rgba(0, 212, 255, 0.45);
+}
+
+.capsula-modo-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: rgba(0, 212, 255, 0.16);
+    color: #bae6fd;
+    border: 1px solid rgba(0, 212, 255, 0.45);
+}
+
+.vehiculo-capsula--editando .capsula-modo-badge {
+    background-color: rgba(245, 158, 11, 0.2);
+    color: #fde68a;
+    border-color: rgba(245, 158, 11, 0.65);
+}
+
+.capsula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.capsula-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.capsula-campo--full {
+    grid-column: 1 / -1;
+}
+
+.capsula-campo label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #94a3b8;
+    font-weight: 700;
+}
+
+.capsula-input,
+.capsula-select {
+    width: 100%;
+    padding: 0.7rem 0.95rem;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 212, 255, 0.55);
+    background-color: rgba(6, 40, 74, 0.9);
+    color: #ffffff;
+    font-size: 0.98rem;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.capsula-input:focus,
+.capsula-select:focus {
+    border-color: #00d4ff;
+    box-shadow: 0 0 14px rgba(0, 212, 255, 0.45);
+}
+
+.capsula-input[readonly],
+.capsula-input:disabled,
+.capsula-select:disabled {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(0, 212, 255, 0.22);
+    color: #f1f5f9;
+    cursor: default;
+    opacity: 1;
+}
+
+.capsula-select:disabled {
+    background-image: none;
+    padding-right: 0.95rem;
+}
+
+.capsula-nota {
+    margin: 14px 0 0 0;
+    font-size: 0.85rem;
+    color: #bae6fd;
+}
+
+.capsula-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0, 212, 255, 0.28);
+}
+
+.confirmacion-eliminar {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background-color: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.65);
+    color: #fef3c7;
+}
+
+.confirmacion-eliminar p {
+    margin: 0 0 12px 0;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.confirmacion-eliminar-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.btn-accion-enviar {
+    background-color: #064e3b !important;
+    border-color: rgba(74, 222, 128, 0.55) !important;
+}
+
+.btn-accion-enviar::before {
+    background: linear-gradient(180deg, rgba(6, 95, 70, 0) 0%, rgba(6, 95, 70, 0.45) 100%), rgba(34, 197, 94, 0.25) !important;
+    box-shadow: inset 0 0 12px rgba(74, 222, 128, 0.44) !important;
+}
+
+.btn-accion-enviar:hover {
+    border-color: rgba(74, 222, 128, 0.9) !important;
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.5), inset 0 0 12px rgba(74, 222, 128, 0.4) !important;
+}
+
 
