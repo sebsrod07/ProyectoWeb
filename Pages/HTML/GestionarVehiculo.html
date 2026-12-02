@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestionar Vehículo - ESCOMotos</title>
+    <link rel="stylesheet" href="../CSS/home.css?v=7" />
+  </head>
+  <body>
+    <div class="layout-principal">
+      <div class="contenido-principal">
+        <h1>Modificar o Eliminar Vehículo</h1>
+
+        <form id="formBuscarVehiculo" class="filtros-accesos" autocomplete="off">
+          <div class="filtro-grupo">
+            <label for="buscarPlaca">Buscar Vehículo por Placa:</label>
+            <input
+              type="text"
+              id="buscarPlaca"
+              class="buscador-input"
+              placeholder="Ej: ABC-1234"
+              style="text-transform: uppercase;"
+            />
+          </div>
+
+          <div class="filtro-acciones">
+            <button type="submit" class="btn-cyber" id="btnBuscarVehiculo">
+              Buscar
+              <span class="btn-cyber-border"></span>
+            </button>
+            <button type="button" class="btn-cyber" id="btnVerTodos">
+              Ver Todos
+              <span class="btn-cyber-border"></span>
+            </button>
+          </div>
+        </form>
+
+        <div id="mensajeEstado" class="mensaje-estado" role="alert"></div>
+        <p id="estadoCarga" style="display: none;">Cargando vehículos...</p>
+
+        <div id="resultadosBusqueda" class="resultados-lista" style="display: none;"></div>
+
+        <section id="capsulaVehiculo" class="vehiculo-capsula" style="display: none;" aria-live="polite">
+          <div class="capsula-header">
+            <div>
+              <span id="capsulaPlaca" class="acceso-placa"></span>
+              <span id="capsulaEstatus" class="badge-estatus"></span>
+            </div>
+            <span id="capsulaModoBadge" class="capsula-modo-badge">Solo lectura</span>
+          </div>
+
+          <form id="formCapsulaVehiculo" autocomplete="off">
+            <div class="capsula-grid">
+              <div class="capsula-campo capsula-campo--full">
+                <label for="campoDescripcion">Descripción actual</label>
+                <input type="text" id="campoDescripcion" class="capsula-input" readonly />
+              </div>
+
+              <div class="capsula-campo">
+                <label for="campoTipo">Tipo de vehículo</label>
+                <select id="campoTipo" class="capsula-select" disabled required>
+                  <option value="SEDAN">SEDAN</option>
+                  <option value="MOTOCICLETA">MOTOCICLETA</option>
+                  <option value="SUV">SUV</option>
+                  <option value="PICKUP">PICKUP</option>
+                </select>
+              </div>
+
+              <div class="capsula-campo">
+                <label for="campoNumeroSerie">Número de serie (VIN)</label>
+                <input
+                  type="text"
+                  id="campoNumeroSerie"
+                  class="capsula-input acceso-valor-mono"
+                  readonly
+                />
+              </div>
+
+              <div class="capsula-campo">
+                <label for="campoFabricante">Fabricante</label>
+                <input
+                  type="text"
+                  id="campoFabricante"
+                  class="capsula-input"
+                  maxlength="20"
+                  placeholder="Sin cambios"
+                  readonly
+                />
+              </div>
+
+              <div class="capsula-campo">
+                <label for="campoModelo">Modelo</label>
+                <input
+                  type="text"
+                  id="campoModelo"
+                  class="capsula-input"
+                  maxlength="50"
+                  placeholder="Sin cambios"
+                  readonly
+                />
+              </div>
+
+              <div class="capsula-campo">
+                <label for="campoColor">Color</label>
+                <input
+                  type="text"
+                  id="campoColor"
+                  class="capsula-input"
+                  maxlength="50"
+                  placeholder="Sin cambios"
+                  readonly
+                />
+              </div>
+
+              <div class="capsula-campo">
+                <label for="campoPropietario">Propietario</label>
+                <input type="text" id="campoPropietario" class="capsula-input" readonly />
+              </div>
+
+              <div class="capsula-campo">
+                <label for="campoCurp">CURP</label>
+                <input type="text" id="campoCurp" class="capsula-input acceso-valor-mono" readonly />
+              </div>
+
+              <div class="capsula-campo">
+                <label for="campoCorreo">Correo</label>
+                <input type="text" id="campoCorreo" class="capsula-input" readonly />
+              </div>
+            </div>
+
+            <p id="notaEdicion" class="capsula-nota" style="display: none;">
+              Deja Fabricante, Modelo o Color vacíos si deseas conservar sus valores actuales.
+            </p>
+
+            <div id="accionesLectura" class="capsula-acciones">
+              <button type="button" class="btn-cyber" id="btnModificar">
+                Modificar
+                <span class="btn-cyber-border"></span>
+              </button>
+              <button type="button" class="btn-cyber btn-accion-baja" id="btnEliminar">
+                Eliminar
+                <span class="btn-cyber-border"></span>
+              </button>
+            </div>
+
+            <div id="accionesEdicion" class="capsula-acciones" style="display: none;">
+              <button type="button" class="btn-cyber" id="btnCancelarEdicion">
+                Cancelar
+                <span class="btn-cyber-border"></span>
+              </button>
+              <button type="submit" class="btn-cyber btn-accion-enviar" id="btnEnviarEdicion">
+                Enviar
+                <span class="btn-cyber-border"></span>
+              </button>
+            </div>
+          </form>
+
+          <div id="confirmacionEliminar" class="confirmacion-eliminar" style="display: none;" role="alertdialog">
+            <p id="textoConfirmacionEliminar"></p>
+            <div class="confirmacion-eliminar-acciones">
+              <button type="button" class="btn-cyber" id="btnCancelarEliminar">
+                Cancelar
+                <span class="btn-cyber-border"></span>
+              </button>
+              <button type="button" class="btn-cyber btn-accion-baja" id="btnConfirmarEliminar">
+                Sí, eliminar
+                <span class="btn-cyber-border"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sidebar-derecho">
+        <h2>OPCIONES</h2>
+        <button type="button" class="btn-cyber btn-sidebar" id="btnVerVehiculosSidebar">
+          Ver Vehículos
+          <span class="btn-cyber-border"></span>
+        </button>
+        <button type="button" class="btn-cyber btn-sidebar" id="btnRegresar">
+          Regresar
+          <span class="btn-cyber-border"></span>
+        </button>
+        <button type="button" class="btn-cyber btn-sidebar" id="btnCerrarSesion">
+          Cerrar Sesión
+          <span class="btn-cyber-border"></span>
+        </button>
+      </aside>
+    </div>
+
+    <script src="../JS/GestionarVehiculo.js?v=2"></script>
+  </body>
+</html>

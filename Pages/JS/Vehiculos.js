@@ -223,8 +223,24 @@ document.addEventListener("DOMContentLoaded", () => {
             card.appendChild(crearCampo("Propietario", v.nombreCompleto));
             card.appendChild(crearCampo("CURP", v.curp, true));
 
-            if (modo === "general" && v.correo) {
-                card.appendChild(crearCampo("Correo", v.correo));
+            if (modo === "general") {
+                if (v.correo) {
+                    card.appendChild(crearCampo("Correo", v.correo));
+                }
+
+                const btnGestionar = document.createElement("button");
+                btnGestionar.type = "button";
+                btnGestionar.className = "btn-cyber";
+                btnGestionar.style.marginTop = "auto";
+                btnGestionar.textContent = "Modificar / Eliminar";
+                const borderSpan = document.createElement("span");
+                borderSpan.className = "btn-cyber-border";
+                btnGestionar.appendChild(borderSpan);
+                btnGestionar.addEventListener("click", () => {
+                    const placaLimpia = (v.placas || "").trim();
+                    window.location.href = `GestionarVehiculo.html?placa=${encodeURIComponent(placaLimpia)}`;
+                });
+                card.appendChild(btnGestionar);
             }
 
             fragment.appendChild(card);

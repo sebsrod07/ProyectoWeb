@@ -113,8 +113,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 statusAccion.textContent = "Procesando alta...";
 
                 try {
-                    const res = await fetch(`${API_BASE_URL}/altaVehiculo?placa=${encodeURIComponent(v.placas.trim())}`, {
-                        method: "POST",
+                    const res = await fetch(`${API_BASE_URL}/api/vehiculos/vehiculo/alta?placa=${encodeURIComponent(v.placas.trim())}`, {
+                        method: "PUT",
                         credentials: "include"
                     });
 
@@ -189,8 +189,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 statusAccion.textContent = "Procesando baja...";
 
                 try {
-                    const res = await fetch(`${API_BASE_URL}/bajaVehiculo?placa=${encodeURIComponent(v.placas.trim())}`, {
-                        method: "POST",
+                    const res = await fetch(`${API_BASE_URL}/api/vehiculos/vehiculo/baja?placa=${encodeURIComponent(v.placas.trim())}`, {
+                        method: "PUT",
                         credentials: "include"
                     });
 

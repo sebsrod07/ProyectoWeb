@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Identity.Client.NativeInterop;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 [ApiController]
 [Route("/api/[controller]")]
@@ -20,7 +22,7 @@ public class vehiculosController : ControllerBase
         config = _config;
     }
 
-    [HttpPost("/solicitarRegistro")]
+    [HttpPost("vehiculo")]
     [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "usuario")]
     public async Task<IActionResult> solicitarRegistro([FromBody] VehiculoDTO V)
     {
@@ -56,7 +58,7 @@ public class vehiculosController : ControllerBase
         }
     }
 
-    [HttpPost("/altaVehiculo")]
+    [HttpPut("vehiculo/alta")]
     [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "Gestion,Admin")]
     public async Task<IActionResult> altaVehiculo([FromQuery] string? placa)
     {
@@ -80,9 +82,9 @@ public class vehiculosController : ControllerBase
         }
     }
 
-    [HttpPost("/bajaVehiculo")]
+    [HttpPut("vehiculo/baja")]
     [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "Gestion,Admin")]
-    public async Task<IActionResult> bajaVehiculo([FromQuery] string? placa)
+    public async Task<IActionResult> bajaVehiculo([FromQuery] string placa)
     {
         try
         {
@@ -206,5 +208,58 @@ public class vehiculosController : ControllerBase
         }
         
         
+    }
+    [HttpPut("vehiculo")]
+    [Authorize(AuthenticationSchemes =JwtBearerDefaults.AuthenticationScheme, Roles ="Gestion,Admin")]
+    public async Task<IActionResult> putVehiculo(string? Color, string? Fabricante,string Tipo, string? Modelo, string Placa)
+    {
+        try
+        {
+            var Tipos=new List<String>  {"SEDAN", "MOTOCICLETA", "SUV", "PICKUP"};
+            var vehiculo= await dbD.Vehiculos.FirstOrDefaultAsync(v=>v.PlacaVehiculo==Placa);
+            if(vehiculo is null)
+                return NotFound();
+            if(!string.IsNullOrEmpty(Color))
+                vehiculo.ColorVehiculo=Color;
+            if(!string.IsNullOrEmpty(Fabricante))
+                vehiculo.FabricanteVehiculo=Fabricante;
+            if(!string.IsNullOrEmpty(Modelo))
+                vehiculo.ModeloVehiculo=Modelo;
+            if(!string.IsNullOrEmpty(Tipo))
+            {
+                if(!Tipos.Contains(Tipo))
+                    throw new Exception($"El campo Tipo solo acepta los siguientes valores {string.Join(", ", Tipos)}");
+                vehiculo.TipoVehiculo=Tipo;
+            }
+            await dbD.SaveChangesAsync();
+            return Ok(new {mensaje="Los cambios se realizaron con exito"});
+        }
+        catch (Exception ex)
+        {
+            await dbD.SaveChangesAsync();
+            return BadRequest(ex.InnerException is null?ex.Message:ex.InnerException.Message);
+        }
+    }
+    [HttpDelete("Vehiculo")]
+    [Authorize(AuthenticationSchemes =JwtBearerDefaults.AuthenticationScheme, Roles ="Admin,Gestion")]
+    public async Task<IActionResult> deleteVehiculo(string placa)
+    {
+        try
+        {
+            var vehiculo=await dbD.Vehiculos.FirstOrDefaultAsync(v=>v.PlacaVehiculo==placa);
+            if(vehiculo is null)
+                return NotFound();
+            if(await dbD.Ingresos.AnyAsync(i=>i.PlacasVehiculo==vehiculo.PlacaVehiculo))
+                return Conflict(new{mensaje=$"No se puede eliminar el vehiculo con placas {vehiculo.PlacaVehiculo} debido a que tiene algun ingreso registrado."});
+            dbD.Vehiculos.Remove(vehiculo);
+            await dbD.SaveChangesAsync();
+            return NoContent();
+        }
+        catch(Exception ex)
+        {
+            return BadRequest(ex.InnerException is null?ex.Message:ex.InnerException.Message);
+        }
+
+
     }
 }
