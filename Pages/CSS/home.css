@@ -730,11 +730,6 @@ input[type="date"].buscador-input {
     border-bottom: none;
 }
 
-.tabla-usuarios th:last-child,
-.tabla-usuarios td:last-child {
-    text-align: right;
-}
-
 .badge-rol {
     display: inline-block;
     background-color: rgba(0, 212, 255, 0.16);
@@ -764,12 +759,6 @@ input[type="date"].buscador-input {
     background-color: rgba(168, 85, 247, 0.22);
     color: #e9d5ff;
     border-color: rgba(192, 132, 252, 0.65);
-}
-
-.btn-eliminar-usuario {
-    padding: 0.55rem 1rem !important;
-    font-size: 0.88rem !important;
-    white-space: nowrap;
 }
 
 /* 11. Gestión de Vehículo en Cápsula */

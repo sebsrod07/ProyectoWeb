@@ -127,23 +127,10 @@ document.addEventListener("DOMContentLoaded", () => {
             badgeRol.textContent = rolTexto;
             tdRol.appendChild(badgeRol);
 
-            const tdAccion = document.createElement("td");
-            const btnEliminar = document.createElement("button");
-            btnEliminar.type = "button";
-            btnEliminar.className = "btn-cyber btn-accion-baja btn-eliminar-usuario";
-            btnEliminar.innerHTML = 'Eliminar Usuario<span class="btn-cyber-border"></span>';
-
-            btnEliminar.addEventListener("click", () => {
-                alert(`Se presionó el botón "Eliminar Usuario" para ${u.correo || u.nombreCompleto || "este usuario"}.`);
-            });
-
-            tdAccion.appendChild(btnEliminar);
-
             tr.appendChild(tdCorreo);
             tr.appendChild(tdNombre);
             tr.appendChild(tdCurp);
             tr.appendChild(tdRol);
-            tr.appendChild(tdAccion);
 
             fragment.appendChild(tr);
         });
