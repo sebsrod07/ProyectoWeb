@@ -3,25 +3,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const inputPlaca = document.getElementById("filtroPlaca");
     const selectTipo = document.getElementById("filtroTipo");
     const btnLimpiar = document.getElementById("btnLimpiar");
-    const btnCerrarSesion = document.getElementById("btnCerrarSesion");
 
     const contenedor = document.getElementById("contenedorVehiculos");
     const estado = document.getElementById("estadoCarga");
     const mensajeEstado = document.getElementById("mensajeEstado");
     const contadorVehiculos = document.getElementById("contadorVehiculos");
-
-    btnCerrarSesion.addEventListener("click", async () => {
-        try {
-            await fetch(`${API_BASE_URL}/api/logout`, {
-                method: "POST",
-                credentials: "include"
-            });
-        } catch (err) {
-            console.error("Error cerrando sesión en el servidor:", err);
-        } finally {
-            window.location.href = "login.html";
-        }
-    });
 
     formFiltros.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -140,7 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 divSalida.innerHTML = "";
 
                 try {
-                    const peticionRes = await fetch(`${API_BASE_URL}/generar-acceso?placa=${encodeURIComponent(placaLimpia)}`, {
+                    const peticionRes = await fetch(`${API_BASE_URL}/codigoAcceso?placa=${encodeURIComponent(placaLimpia)}`, {
                         method: "GET",
                         credentials: "include",
                         headers: {
@@ -161,9 +147,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     statusSalida.style.color = "#4ade80";
 
                     const codeBox = document.createElement("p");
-                    codeBox.style.cssText = "word-wrap: break-word; font-size: 0.9em; background: rgba(0, 212, 255, 0.15); color: #ffffff; padding: 10px; border-radius: 6px; border: 1px solid rgba(0, 212, 255, 0.35);";
-                    codeBox.textContent = data.codigoSeguro || "";
+                    codeBox.style.cssText = "font-size: 1.55rem; font-weight: 700; font-family: Consolas, monospace; letter-spacing: 6px; background: rgba(0, 212, 255, 0.15); color: #ffffff; padding: 12px; border-radius: 8px; border: 1px solid rgba(0, 212, 255, 0.45); margin: 8px 0 4px 0;";
+                    codeBox.textContent = data.codigo || data.codigoSeguro || "";
                     divSalida.appendChild(codeBox);
+
+                    const notaExpira = document.createElement("small");
+                    notaExpira.style.color = "#bae6fd";
+                    notaExpira.textContent = `Entrega este código al guardia (válido por ${data.expiraEnMinutos || 15} minutos)`;
+                    divSalida.appendChild(notaExpira);
                 } catch (err) {
                     statusSalida.textContent = "Error de red: " + err.message;
                     statusSalida.style.color = "#f87171";

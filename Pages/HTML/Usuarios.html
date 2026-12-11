@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Todos los Usuarios - CAVA</title>
-    <link rel="stylesheet" href="../CSS/home.css?v=5" />
+    <link rel="stylesheet" href="../CSS/home.css?v=8" />
   </head>
   <body>
     <div class="layout-principal">
@@ -75,27 +75,10 @@
         </section>
       </div>
 
-      <aside class="sidebar-derecho">
-        <h2>OPCIONES</h2>
-        <button type="button" class="btn-cyber btn-sidebar" id="btnRecargarSidebar">
-          Actualizar Lista
-          <span class="btn-cyber-border"></span>
-        </button>
-        <button type="button" class="btn-cyber btn-sidebar" onclick="window.location.href='RegistrarTrabajador.html'">
-          Registrar Empleado
-          <span class="btn-cyber-border"></span>
-        </button>
-        <button type="button" class="btn-cyber btn-sidebar" onclick="window.location.href='HomeAdmin.html'">
-          Regresar al Inicio
-          <span class="btn-cyber-border"></span>
-        </button>
-        <button type="button" class="btn-cyber btn-sidebar" id="btnCerrarSesion">
-          Cerrar Sesión
-          <span class="btn-cyber-border"></span>
-        </button>
-      </aside>
+      <aside class="sidebar-derecho" id="sidebarPrincipal"></aside>
     </div>
 
-    <script src="../JS/Usuarios.js?v=6"></script>
+    <script src="../JS/Sidebar.js?v=1"></script>
+    <script src="../JS/Usuarios.js?v=7"></script>
   </body>
 </html>

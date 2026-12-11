@@ -27,6 +27,9 @@ document.getElementById("loginForm").addEventListener("submit", async function (
         }
 
         const data = await res.json();
+        if (data.rol) {
+            sessionStorage.setItem("rolUsuario", data.rol);
+        }
         window.location.href = data.ruta;
         
     } catch (err) {
