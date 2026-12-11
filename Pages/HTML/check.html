@@ -4,25 +4,83 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Seguridad - Validar Acceso - ESCOMotos</title>
-    <link rel="stylesheet" href="../CSS/home.css" />
+    <link rel="stylesheet" href="../CSS/home.css?v=7" />
   </head>
   <body>
     <div class="layout-principal">
       <div class="contenido-principal">
         <h1>Control de Acceso Vehicular</h1>
         
-        <div class="validador-container">
-          <p style="color: #374151; font-weight: 600; margin-top: 0;">Pegue el código de acceso o use el escáner QR:</p>
+        <div class="validador-container" style="max-width: 580px;">
+          <p style="color: #374151; font-weight: 600; margin-top: 0;">
+            Ingrese el código de acceso de 4 a 6 dígitos proporcionado por el conductor:
+          </p>
           
-          <textarea id="inputCodigo" class="input-codigo" placeholder="Ej: CfDJ8B..."></textarea>
+          <form id="formBuscarCodigo" autocomplete="off">
+            <input
+              type="text"
+              id="inputCodigo"
+              class="input-codigo-corto"
+              inputmode="numeric"
+              pattern="[0-9]{4,6}"
+              maxlength="6"
+              placeholder="Ej: 482915"
+              required
+            />
+            
+            <button id="btnBuscarCodigo" type="submit" class="btn-cyber" style="width: 100%;">
+              Consultar Vehículo
+              <span class="btn-cyber-border"></span>
+            </button>
+          </form>
           
-          <button id="btnValidar" type="button" class="btn-cyber" style="width: 100%;">
-            Validar Acceso
-            <span class="btn-cyber-border"></span>
-          </button>
-          
-          <div id="resultadoValidacion"></div>
-          <div id="infoVehiculo" class="info-vehiculo"></div>
+          <div id="resultadoValidacion" class="resultado-check" role="status"></div>
+
+          <div id="panelVehiculo" class="panel-vehiculo-check" style="display: none;">
+            <div class="acceso-card-header">
+              <span id="vehiculoPlaca" class="acceso-placa"></span>
+              <span id="vehiculoEstatus" class="badge-estatus"></span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px;">
+              <div class="acceso-campo">
+                <span class="acceso-etiqueta">Tipo de vehículo</span>
+                <span id="vehiculoTipo" class="acceso-valor"></span>
+              </div>
+              <div class="acceso-campo">
+                <span class="acceso-etiqueta">Descripción</span>
+                <span id="vehiculoDescripcion" class="acceso-valor"></span>
+              </div>
+              <div class="acceso-campo">
+                <span class="acceso-etiqueta">Número de serie</span>
+                <span id="vehiculoSerie" class="acceso-valor acceso-valor-mono"></span>
+              </div>
+              <hr />
+              <div class="acceso-campo">
+                <span class="acceso-etiqueta">Propietario</span>
+                <span id="vehiculoPropietario" class="acceso-valor"></span>
+              </div>
+              <div class="acceso-campo">
+                <span class="acceso-etiqueta">CURP</span>
+                <span id="vehiculoCurp" class="acceso-valor acceso-valor-mono"></span>
+              </div>
+              <div class="acceso-campo">
+                <span class="acceso-etiqueta">Correo</span>
+                <span id="vehiculoCorreo" class="acceso-valor"></span>
+              </div>
+            </div>
+
+            <div class="acciones-validacion">
+              <button id="btnAutorizarAcceso" type="button" class="btn-cyber btn-accion-alta">
+                Validar Acceso
+                <span class="btn-cyber-border"></span>
+              </button>
+              <button id="btnRechazarAcceso" type="button" class="btn-cyber btn-accion-baja">
+                Rechazar Acceso
+                <span class="btn-cyber-border"></span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -39,6 +97,6 @@
       </aside>
     </div>
 
-    <script src="../JS/Check.js"></script>
+    <script src="../JS/Check.js?v=2"></script>
   </body>
 </html>
