@@ -6,51 +6,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const inputCurp = document.getElementById("filtroCurp");
     const inputFecha = document.getElementById("filtroFecha");
     const btnLimpiar = document.getElementById("btnLimpiar");
-    const btnRecargarSidebar = document.getElementById("btnRecargarSidebar");
-    const btnRegresar = document.getElementById("btnRegresar");
-    const btnCerrarSesion = document.getElementById("btnCerrarSesion");
 
     const estadoCarga = document.getElementById("estadoCarga");
     const mensajeEstado = document.getElementById("mensajeEstado");
     const gridAccesos = document.getElementById("gridAccesos");
     const contadorAccesos = document.getElementById("contadorAccesos");
-
-    const rutasPermitidas = new Set([
-        "HomeAdmin.html",
-        "HomeGestion.html",
-        "HomeSeguridad.html",
-        "check.html"
-    ]);
-
-    btnCerrarSesion.addEventListener("click", async () => {
-        try {
-            await fetch("/api/logout", { method: "POST", credentials: "include" });
-        } catch (err) {
-            console.error("Error cerrando sesión en el servidor:", err);
-        } finally {
-            sessionStorage.removeItem("origenAccesos");
-            window.location.href = "login.html";
-        }
-    });
-
-    if (btnRegresar) {
-        btnRegresar.addEventListener("click", () => {
-            const origen = sessionStorage.getItem("origenAccesos");
-            if (origen && rutasPermitidas.has(origen)) {
-                window.location.href = origen;
-                return;
-            }
-            if (window.history.length > 1) {
-                window.history.back();
-                return;
-            }
-            window.location.href = "login.html";
-        });
-    }
-
-    if (btnRecargarSidebar) {
-        btnRecargarSidebar.addEventListener("click", cargarIngresos);
-    }
 
     formFiltros.addEventListener("submit", (e) => {
         e.preventDefault();

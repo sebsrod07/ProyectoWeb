@@ -54,28 +54,58 @@ public class LoginController:ControllerBase
             // 1. Obtenemos los roles del usuario desde ASP.NET Identity
             var roles = await userManager.GetRolesAsync(user);
 
-            // 2. Evaluamos por jerarquía qué vista le corresponde
+            // 2. Evaluamos por jerarquía qué vista y rol principal le corresponde
+            string rolPrincipal = "usuario";
             string rutaDestino = "/Pages/HTML/Home.html"; // Usuario estándar por defecto
 
             if (roles.Contains("Admin"))
             {
+                rolPrincipal = "Admin";
                 rutaDestino = "/Pages/HTML/HomeAdmin.html";
             }
             else if (roles.Contains("Gestion"))
             {
+                rolPrincipal = "Gestion";
                 rutaDestino = "/Pages/HTML/HomeGestion.html";
             }
             else if (roles.Contains("Seguridad"))
             {
+                rolPrincipal = "Seguridad";
                 rutaDestino = "/Pages/HTML/check.html";
             }
 
-            // 3. Devolvemos la ruta en formato JSON
-            return Ok(new { ruta = rutaDestino });
+            // 3. Devolvemos la ruta y el rol principal en formato JSON
+            return Ok(new { ruta = rutaDestino, rol = rolPrincipal });
         }
         catch (Exception ex)
         {
             return BadRequest(ex.Message);
         }
+    }
+
+    [HttpGet("/api/perfil")]
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    public IActionResult ObtenerPerfil()
+    {
+        string rolPrincipal = "usuario";
+        if (User.IsInRole("Admin"))
+            rolPrincipal = "Admin";
+        else if (User.IsInRole("Gestion"))
+            rolPrincipal = "Gestion";
+        else if (User.IsInRole("Seguridad"))
+            rolPrincipal = "Seguridad";
+
+        return Ok(new
+        {
+            correo = User.Identity?.Name,
+            rol = rolPrincipal
+        });
+    }
+
+    [HttpPost("/api/logout")]
+    public IActionResult Logout()
+    {
+        Response.Cookies.Delete("jwtToken");
+        return Ok();
     }
 }

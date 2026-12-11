@@ -3,26 +3,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const inputMail = document.getElementById("filtroMail");
     const inputCurp = document.getElementById("filtroCurp");
     const btnLimpiar = document.getElementById("btnLimpiar");
-    const btnRecargarSidebar = document.getElementById("btnRecargarSidebar");
-    const btnCerrarSesion = document.getElementById("btnCerrarSesion");
 
     const estadoCarga = document.getElementById("estadoCarga");
     const mensajeEstado = document.getElementById("mensajeEstado");
     const contenedorTabla = document.getElementById("contenedorTabla");
     const tbodyUsuarios = document.getElementById("tbodyUsuarios");
     const contadorUsuarios = document.getElementById("contadorUsuarios");
-
-    btnCerrarSesion.addEventListener("click", async () => {
-        try {
-            await fetch("/api/logout", { method: "POST", credentials: "include" });
-        } catch (err) {
-            console.error("Error cerrando sesión en el servidor:", err);
-        } finally {
-            window.location.href = "login.html";
-        }
-    });
-
-    btnRecargarSidebar.addEventListener("click", cargarUsuarios);
 
     formFiltros.addEventListener("submit", (e) => {
         e.preventDefault();

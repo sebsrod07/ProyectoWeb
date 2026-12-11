@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gestión Escolar - ESCOMotos</title>
-  <link rel="stylesheet" href="../CSS/home.css" />
+  <link rel="stylesheet" href="../CSS/home.css?v=8" />
 </head>
 <body>
   <div class="layout-principal">
@@ -56,40 +56,10 @@
       </section>
     </div>
 
-    <!-- SIDEBAR DERECHO (ESTILO OPERA CONSERVADO) -->
-    <aside class="sidebar-derecho">
-      <h2>OPCIONES</h2>
-      <button type="button" class="btn-cyber btn-sidebar" id="btnActualizarSidebar">
-        Refrescar Lista
-        <span class="btn-cyber-border"></span>
-      </button>
-      <button type="button" class="btn-cyber btn-sidebar" onclick="document.getElementById('seccionBajas').scrollIntoView({behavior: 'smooth'})">
-        Ver Dados de Baja
-        <span class="btn-cyber-border"></span>
-      </button>
-      <button type="button" class="btn-cyber btn-sidebar" onclick="document.getElementById('seccionAltas').scrollIntoView({behavior: 'smooth'})">
-        Ver Dados de Alta
-        <span class="btn-cyber-border"></span>
-      </button>
-      <button type="button" class="btn-cyber btn-sidebar" onclick="sessionStorage.setItem('origenVehiculos', 'HomeGestion.html'); window.location.href='Vehiculos.html'">
-        Ver Vehículos
-        <span class="btn-cyber-border"></span>
-      </button>
-      <button type="button" class="btn-cyber btn-sidebar" onclick="sessionStorage.setItem('origenVehiculos', 'HomeGestion.html'); window.location.href='GestionarVehiculo.html'">
-        Gestionar Vehículo
-        <span class="btn-cyber-border"></span>
-      </button>
-      <button type="button" class="btn-cyber btn-sidebar" onclick="sessionStorage.setItem('origenAccesos', 'HomeGestion.html'); window.location.href='Accesos.html'">
-        Ver Accesos
-        <span class="btn-cyber-border"></span>
-      </button>
-      <button type="button" class="btn-cyber btn-sidebar" id="btnCerrarSesion">
-        Cerrar Sesión
-        <span class="btn-cyber-border"></span>
-      </button>
-    </aside>
+    <aside class="sidebar-derecho" id="sidebarPrincipal"></aside>
   </div>
 
-  <script src="../JS/HomeGestion.js?v=3"></script>
+  <script src="../JS/Sidebar.js?v=1"></script>
+  <script src="../JS/HomeGestion.js?v=4"></script>
 </body>
 </html>

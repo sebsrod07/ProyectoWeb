@@ -2,9 +2,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const formBuscar = document.getElementById("formBuscarVehiculo");
     const inputBuscarPlaca = document.getElementById("buscarPlaca");
     const btnVerTodos = document.getElementById("btnVerTodos");
-    const btnVerVehiculosSidebar = document.getElementById("btnVerVehiculosSidebar");
-    const btnRegresar = document.getElementById("btnRegresar");
-    const btnCerrarSesion = document.getElementById("btnCerrarSesion");
 
     const mensajeEstado = document.getElementById("mensajeEstado");
     const estadoCarga = document.getElementById("estadoCarga");
@@ -39,43 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnCancelarEliminar = document.getElementById("btnCancelarEliminar");
     const btnConfirmarEliminar = document.getElementById("btnConfirmarEliminar");
 
-    const rutasPermitidas = new Set([
-        "HomeAdmin.html",
-        "HomeGestion.html",
-        "Vehiculos.html"
-    ]);
-
     let vehiculoActual = null;
     let snapshotEdicion = null;
     let listaResultados = [];
-
-    btnCerrarSesion.addEventListener("click", async () => {
-        try {
-            await fetch("/api/logout", { method: "POST", credentials: "include" });
-        } catch (err) {
-            console.error("Error cerrando sesión en el servidor:", err);
-        } finally {
-            sessionStorage.removeItem("origenVehiculos");
-            window.location.href = "login.html";
-        }
-    });
-
-    btnVerVehiculosSidebar.addEventListener("click", () => {
-        window.location.href = "Vehiculos.html";
-    });
-
-    btnRegresar.addEventListener("click", () => {
-        const origen = sessionStorage.getItem("origenVehiculos");
-        if (origen && rutasPermitidas.has(origen)) {
-            window.location.href = origen;
-            return;
-        }
-        if (window.history.length > 1) {
-            window.history.back();
-            return;
-        }
-        window.location.href = "login.html";
-    });
 
     formBuscar.addEventListener("submit", (e) => {
         e.preventDefault();

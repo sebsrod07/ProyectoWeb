@@ -11,22 +11,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const inputFiltro = document.getElementById("inputFiltro");
     const mensajeGlobal = document.getElementById("mensajeGlobal");
 
-    // 1. Cierre de sesión
-    document.getElementById("btnCerrarSesion").addEventListener("click", async () => {
-        try {
-            await fetch("/api/logout", { method: "POST", credentials: "include" });
-        } catch (err) {
-            console.error("Error al cerrar sesión:", err);
-        } finally {
-            window.location.href = "login.html";
-        }
-    });
-
-    // 2. Botones de refrescar
+    // 1. Botón de refrescar
     document.getElementById("btnRecargar").addEventListener("click", cargarTodosLosVehiculos);
-    document.getElementById("btnActualizarSidebar").addEventListener("click", cargarTodosLosVehiculos);
 
-    // 3. Filtro en tiempo real
+    // 2. Filtro en tiempo real
     inputFiltro.addEventListener("input", () => {
         const texto = inputFiltro.value.trim().toLowerCase();
         renderizarGrids(texto);

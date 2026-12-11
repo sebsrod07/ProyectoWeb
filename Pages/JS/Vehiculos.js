@@ -8,61 +8,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const inputPlaca = document.getElementById("filtroPlaca");
     const selectTipo = document.getElementById("filtroTipo");
     const btnLimpiar = document.getElementById("btnLimpiar");
-    const btnRecargarSidebar = document.getElementById("btnRecargarSidebar");
-    const btnVerAccesosSidebar = document.getElementById("btnVerAccesosSidebar");
-    const btnRegresar = document.getElementById("btnRegresar");
-    const btnCerrarSesion = document.getElementById("btnCerrarSesion");
 
     const estadoCarga = document.getElementById("estadoCarga");
     const mensajeEstado = document.getElementById("mensajeEstado");
     const gridVehiculos = document.getElementById("gridVehiculos");
     const contadorVehiculos = document.getElementById("contadorVehiculos");
-
-    const rutasPermitidas = new Set([
-        "HomeAdmin.html",
-        "HomeGestion.html"
-    ]);
-
-    btnCerrarSesion.addEventListener("click", async () => {
-        try {
-            await fetch("/api/logout", { method: "POST", credentials: "include" });
-        } catch (err) {
-            console.error("Error cerrando sesión en el servidor:", err);
-        } finally {
-            sessionStorage.removeItem("origenVehiculos");
-            sessionStorage.removeItem("origenAccesos");
-            window.location.href = "login.html";
-        }
-    });
-
-    if (btnVerAccesosSidebar) {
-        btnVerAccesosSidebar.addEventListener("click", () => {
-            const origen = sessionStorage.getItem("origenVehiculos");
-            if (origen && rutasPermitidas.has(origen)) {
-                sessionStorage.setItem("origenAccesos", origen);
-            }
-            window.location.href = "Accesos.html";
-        });
-    }
-
-    if (btnRegresar) {
-        btnRegresar.addEventListener("click", () => {
-            const origen = sessionStorage.getItem("origenVehiculos");
-            if (origen && rutasPermitidas.has(origen)) {
-                window.location.href = origen;
-                return;
-            }
-            if (window.history.length > 1) {
-                window.history.back();
-                return;
-            }
-            window.location.href = "login.html";
-        });
-    }
-
-    if (btnRecargarSidebar) {
-        btnRecargarSidebar.addEventListener("click", cargarVehiculos);
-    }
 
     formFiltros.addEventListener("submit", (e) => {
         e.preventDefault();

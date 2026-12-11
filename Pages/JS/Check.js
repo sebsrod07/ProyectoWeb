@@ -18,16 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let codigoConsultado = "";
 
-    document.getElementById("btnCerrarSesion").addEventListener("click", async () => {
-        try {
-            await fetch("/api/logout", { method: "POST", credentials: "include" });
-        } catch (err) {
-            console.error("Error al salir", err);
-        } finally {
-            window.location.href = "login.html";
-        }
-    });
-
     inputCodigo.addEventListener("input", () => {
         inputCodigo.value = inputCodigo.value.replace(/\D/g, "").slice(0, 6);
     });

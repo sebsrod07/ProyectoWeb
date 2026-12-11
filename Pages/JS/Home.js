@@ -3,25 +3,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const inputPlaca = document.getElementById("filtroPlaca");
     const selectTipo = document.getElementById("filtroTipo");
     const btnLimpiar = document.getElementById("btnLimpiar");
-    const btnCerrarSesion = document.getElementById("btnCerrarSesion");
 
     const contenedor = document.getElementById("contenedorVehiculos");
     const estado = document.getElementById("estadoCarga");
     const mensajeEstado = document.getElementById("mensajeEstado");
     const contadorVehiculos = document.getElementById("contadorVehiculos");
-
-    btnCerrarSesion.addEventListener("click", async () => {
-        try {
-            await fetch("/api/logout", {
-                method: "POST",
-                credentials: "include"
-            });
-        } catch (err) {
-            console.error("Error cerrando sesión en el servidor:", err);
-        } finally {
-            window.location.href = "login.html";
-        }
-    });
 
     formFiltros.addEventListener("submit", (e) => {
         e.preventDefault();
