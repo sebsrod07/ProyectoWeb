@@ -59,8 +59,9 @@
     }
 
     async function cerrarSesion() {
+        const baseUrl = typeof API_BASE_URL !== "undefined" ? API_BASE_URL : "";
         try {
-            await fetch("/api/logout", {
+            await fetch(`${baseUrl}/api/logout`, {
                 method: "POST",
                 credentials: "include"
             });
@@ -117,8 +118,9 @@
             renderizarSidebar(aside, rolCache);
         }
 
+        const baseUrl = typeof API_BASE_URL !== "undefined" ? API_BASE_URL : "";
         try {
-            const res = await fetch("/api/perfil", {
+            const res = await fetch(`${baseUrl}/api/perfil`, {
                 method: "GET",
                 credentials: "include"
             });

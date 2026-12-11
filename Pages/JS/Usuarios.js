@@ -44,7 +44,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const queryString = params.toString();
-        const url = queryString ? `/Usuarios?${queryString}` : "/Usuarios";
+        const url = queryString
+            ? `${API_BASE_URL}/Usuarios?${queryString}`
+            : `${API_BASE_URL}/Usuarios`;
 
         try {
             const res = await fetch(url, {

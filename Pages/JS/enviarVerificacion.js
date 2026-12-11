@@ -14,7 +14,7 @@ document.getElementById("verificacionForm").addEventListener("submit", async fun
     btnEnviar.disabled = true;
 
     try {
-        const res = await fetch("/resendConfirmationEmail", {
+        const res = await fetch(`${API_BASE_URL}/resendConfirmationEmail`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

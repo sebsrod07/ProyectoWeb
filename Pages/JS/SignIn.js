@@ -50,7 +50,7 @@ document.getElementById("Registro").addEventListener("submit", async function (e
         mensaje.textContent = "Registro exitoso. Enviando correo de verificación...";
 
         try {
-            const resVerificacion = await fetch("/resendConfirmationEmail", {
+            const resVerificacion = await fetch(`${API_BASE_URL}/resendConfirmationEmail`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

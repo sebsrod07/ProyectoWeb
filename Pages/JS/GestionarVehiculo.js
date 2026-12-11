@@ -88,8 +88,8 @@ document.addEventListener("DOMContentLoaded", () => {
         resultadosBusqueda.innerHTML = "";
 
         const url = placaFiltro
-            ? `/api/vehiculos?placa=${encodeURIComponent(placaFiltro)}`
-            : "/api/vehiculos";
+            ? `${API_BASE_URL}/api/vehiculos?placa=${encodeURIComponent(placaFiltro)}`
+            : `${API_BASE_URL}/api/vehiculos`;
 
         try {
             const res = await fetch(url, {
@@ -273,7 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
         btnCancelarEdicion.disabled = true;
 
         try {
-            const res = await fetch(`/api/vehiculos/vehiculo?${params.toString()}`, {
+            const res = await fetch(`${API_BASE_URL}/api/vehiculos/vehiculo?${params.toString()}`, {
                 method: "PUT",
                 credentials: "include"
             });
@@ -314,7 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
         btnCancelarEliminar.disabled = true;
 
         try {
-            const res = await fetch(`/api/vehiculos/Vehiculo?placa=${encodeURIComponent(placa)}`, {
+            const res = await fetch(`${API_BASE_URL}/api/vehiculos/Vehiculo?placa=${encodeURIComponent(placa)}`, {
                 method: "DELETE",
                 credentials: "include"
             });

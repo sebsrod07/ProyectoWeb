@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
         mostrarResultado("Consultando información del vehículo...", "info");
 
         try {
-            const res = await fetch(`/Ingresos/consultar/${encodeURIComponent(codigo)}`, {
+            const res = await fetch(`${API_BASE_URL}/Ingresos/consultar/${encodeURIComponent(codigo)}`, {
                 method: "GET",
                 credentials: "include",
                 headers: { "Content-Type": "application/json" }
@@ -109,7 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
         mostrarResultado("Rechazando acceso...", "info");
 
         try {
-            const res = await fetch(`/Ingresos/codigo/${encodeURIComponent(codigoConsultado)}`, {
+            const res = await fetch(`${API_BASE_URL}/Ingresos/codigo/${encodeURIComponent(codigoConsultado)}`, {
                 method: "DELETE",
                 credentials: "include"
             });
