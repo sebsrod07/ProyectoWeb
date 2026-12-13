@@ -13,7 +13,15 @@
 
         <form id="formFiltrosAccesos" class="filtros-accesos" autocomplete="off">
           <div class="filtro-grupo">
-            <label for="filtroFecha">Buscar por Fecha:</label>
+            <label for="filtroRango">Período:</label>
+            <select id="filtroRango">
+              <option value="semana" selected>Última semana (7 días)</option>
+              <option value="todo">Todo el historial</option>
+            </select>
+          </div>
+
+          <div class="filtro-grupo">
+            <label for="filtroFecha">Fecha específica:</label>
             <input type="date" id="filtroFecha" class="buscador-input" />
           </div>
 
@@ -37,7 +45,7 @@
             <span id="contadorAccesos" class="badge-estatus badge-alta">0</span>
           </h2>
           <p class="subtitulo-seccion">
-            Consulta las entradas y salidas registradas para tus vehículos. Puedes filtrar por fecha.
+            Por defecto se muestran tus accesos de la última semana. También puedes filtrar por una fecha específica o ver todo el historial.
           </p>
 
           <p id="estadoCarga">Cargando historial de accesos...</p>
@@ -50,6 +58,6 @@
     </div>
 
     <script src="../JS/Sidebar.js?v=1"></script>
-    <script src="../JS/Accesos.js?v=7"></script>
+    <script src="../JS/Accesos.js?v=8"></script>
   </body>
 </html>

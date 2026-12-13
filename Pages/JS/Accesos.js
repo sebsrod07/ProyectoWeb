@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const endpointBase = modo === "usuario" ? "/Ingresos/usuario" : "/Ingresos";
 
     const formFiltros = document.getElementById("formFiltrosAccesos");
+    const selectRango = document.getElementById("filtroRango");
     const inputCurp = document.getElementById("filtroCurp");
     const inputFecha = document.getElementById("filtroFecha");
     const btnLimpiar = document.getElementById("btnLimpiar");
@@ -12,12 +13,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const gridAccesos = document.getElementById("gridAccesos");
     const contadorAccesos = document.getElementById("contadorAccesos");
 
+    if (selectRango) {
+        selectRango.addEventListener("change", () => {
+            if (selectRango.value === "todo" || selectRango.value === "semana") {
+                inputFecha.value = "";
+            }
+            cargarIngresos();
+        });
+    }
+
     formFiltros.addEventListener("submit", (e) => {
         e.preventDefault();
         cargarIngresos();
     });
 
     btnLimpiar.addEventListener("click", () => {
+        if (selectRango) selectRango.value = "semana";
         if (inputCurp) inputCurp.value = "";
         inputFecha.value = "";
         cargarIngresos();
@@ -36,6 +47,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const fecha = inputFecha.value.trim();
         if (fecha) {
             params.set("fecha", fecha);
+        } else if (selectRango && selectRango.value === "todo") {
+            params.set("todo", "true");
         }
 
         if (modo === "general" && inputCurp) {
