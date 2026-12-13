@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAVA - Restablecer Contraseña</title>
+  <link rel="stylesheet" href="../CSS/auth.css?v=2" />
+</head>
+<body>
+  <div class="auth-container">
+    <h1>CAVA</h1>
+    <h2>Restablecer Contraseña</h2>
+
+    <form id="resetPasswordForm" autocomplete="off">
+      <p>
+        <label for="email">Correo:</label><br />
+        <input type="email" id="email" name="email" placeholder="ejemplo@ipn.mx" required />
+      </p>
+      <p>
+        <label for="resetCode">Código de recuperación:</label><br />
+        <input type="text" id="resetCode" name="resetCode" placeholder="Pega el código recibido en tu correo" required />
+      </p>
+      <p>
+        <label for="newPassword">Nueva contraseña:</label><br />
+        <span class="password-wrapper">
+          <input type="password" id="newPassword" name="newPassword" placeholder="Nueva contraseña" required />
+          <button type="button" class="btn-toggle-password" data-target="newPassword" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar u ocultar contraseña">
+            <svg class="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <svg class="icon-eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+              <line x1="1" y1="1" x2="23" y2="23" />
+            </svg>
+          </button>
+        </span>
+      </p>
+      <p>
+        <label for="confirmPassword">Confirmar nueva contraseña:</label><br />
+        <span class="password-wrapper">
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repite tu nueva contraseña" required />
+          <button type="button" class="btn-toggle-password" data-target="confirmPassword" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar u ocultar contraseña">
+            <svg class="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <svg class="icon-eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+              <line x1="1" y1="1" x2="23" y2="23" />
+            </svg>
+          </button>
+        </span>
+      </p>
+      <p>
+        <button type="submit" id="btnRestablecer" class="btn-cyber">
+          Restablecer Contraseña
+          <span class="btn-cyber-border"></span>
+        </button>
+      </p>
+      <p>
+        <button type="button" class="btn-cyber" onclick="window.location.href='olvideContrasena.html'">
+          Solicitar otro código
+          <span class="btn-cyber-border"></span>
+        </button>
+      </p>
+      <p>
+        <button type="button" class="btn-cyber" onclick="window.location.href='login.html'">
+          Volver a Iniciar Sesión
+          <span class="btn-cyber-border"></span>
+        </button>
+      </p>
+    </form>
+
+    <p id="mensaje" role="status"></p>
+  </div>
+
+  <script src="../JS/passwordToggle.js?v=1"></script>
+  <script src="../JS/restablecerContrasena.js?v=1"></script>
+</body>
+</html>

@@ -13,6 +13,14 @@
 
         <form id="formFiltrosAccesos" class="filtros-accesos" autocomplete="off">
           <div class="filtro-grupo">
+            <label for="filtroRango">Período:</label>
+            <select id="filtroRango">
+              <option value="semana" selected>Última semana (7 días)</option>
+              <option value="todo">Todo el historial</option>
+            </select>
+          </div>
+
+          <div class="filtro-grupo">
             <label for="filtroCurp">Buscar por CURP:</label>
             <input
               type="text"
@@ -25,7 +33,7 @@
           </div>
 
           <div class="filtro-grupo">
-            <label for="filtroFecha">Buscar por Fecha:</label>
+            <label for="filtroFecha">Fecha específica:</label>
             <input type="date" id="filtroFecha" class="buscador-input" />
           </div>
 
@@ -49,7 +57,7 @@
             <span id="contadorAccesos" class="badge-estatus badge-alta">0</span>
           </h2>
           <p class="subtitulo-seccion">
-            Consulta los ingresos y salidas registrados en el sistema. Filtra por CURP y/o fecha.
+            Por defecto se muestran los accesos de la última semana. También puedes filtrar por fecha exacta, CURP o ver todo el historial.
           </p>
 
           <p id="estadoCarga">Cargando historial de accesos...</p>
@@ -63,6 +71,6 @@
 
     <script src="../JS/config.js?v=1"></script>
     <script src="../JS/Sidebar.js?v=2"></script>
-    <script src="../JS/Accesos.js?v=7"></script>
+    <script src="../JS/Accesos.js?v=8"></script>
   </body>
 </html>

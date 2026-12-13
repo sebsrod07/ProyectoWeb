@@ -31,7 +31,7 @@ public class IngresosController:ControllerBase
     private static string CacheKey(string codigo) => $"codigo_acceso_{codigo}";
     [HttpGet]
     [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "Admin,Gestion,Seguridad")]
-    public async Task<IActionResult> GetIngresos([FromQuery] string? fecha, [FromQuery] string? curp)
+    public async Task<IActionResult> GetIngresos([FromQuery] string? fecha, [FromQuery] string? curp, [FromQuery] bool todo = false)
     {
         try
         {
@@ -45,6 +45,11 @@ public class IngresosController:ControllerBase
                 }
 
                 query = query.Where(i => i.FechaSalida == fechaValida);
+            }
+            else if (!todo)
+            {
+                var fechaInicioSemana = DateOnly.FromDateTime(DateTime.Now.AddDays(-7));
+                query = query.Where(i => i.FechaSalida >= fechaInicioSemana);
             }
 
             if (!string.IsNullOrWhiteSpace(curp))
@@ -68,7 +73,10 @@ public class IngresosController:ControllerBase
                 query = query.Where(i => i.Curp == curp.ToUpper());
             }
 
-            var ingresos = await query.ToListAsync();
+            var ingresos = await query
+                .OrderByDescending(i => i.FechaSalida)
+                .ThenByDescending(i => i.HoraSalida)
+                .ToListAsync();
 
             if (ingresos.Count == 0)
                 return NoContent();
@@ -86,7 +94,7 @@ public class IngresosController:ControllerBase
     }
     [HttpGet("usuario")]
     [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles ="usuario")]
-    public async Task<IActionResult> getUsuarioIngresos([FromQuery] string? fecha)
+    public async Task<IActionResult> getUsuarioIngresos([FromQuery] string? fecha, [FromQuery] bool todo = false)
     {
         try
         {
@@ -113,8 +121,16 @@ public class IngresosController:ControllerBase
 
                 query = query.Where(i => i.FechaSalida == fechaValida);
             }
+            else if (!todo)
+            {
+                var fechaInicioSemana = DateOnly.FromDateTime(DateTime.Now.AddDays(-7));
+                query = query.Where(i => i.FechaSalida >= fechaInicioSemana);
+            }
 
-            var misIngresos = await query.ToListAsync();
+            var misIngresos = await query
+                .OrderByDescending(i => i.FechaSalida)
+                .ThenByDescending(i => i.HoraSalida)
+                .ToListAsync();
 
             if (misIngresos.Count == 0)
                 return NoContent();

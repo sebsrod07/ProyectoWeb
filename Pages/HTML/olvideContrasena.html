@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAVA - Olvidé mi Contraseña</title>
+  <link rel="stylesheet" href="../CSS/auth.css?v=2" />
+</head>
+<body>
+  <div class="auth-container">
+    <h1>CAVA</h1>
+    <h2>Recuperar Contraseña</h2>
+
+    <form id="forgotPasswordForm" autocomplete="on">
+      <p>
+        <label for="email">Ingresa tu correo registrado:</label><br />
+        <input type="email" id="email" name="email" placeholder="ejemplo@ipn.mx" required />
+      </p>
+      <p>
+        <button type="submit" id="btnEnviarCodigo" class="btn-cyber">
+          Enviar código de recuperación
+          <span class="btn-cyber-border"></span>
+        </button>
+      </p>
+      <p>
+        <button type="button" id="btnIrRestablecer" class="btn-cyber" onclick="window.location.href='restablecerContrasena.html'">
+          Ya tengo un código (Restablecer)
+          <span class="btn-cyber-border"></span>
+        </button>
+      </p>
+      <p>
+        <button type="button" class="btn-cyber" onclick="window.location.href='login.html'">
+          Volver a Iniciar Sesión
+          <span class="btn-cyber-border"></span>
+        </button>
+      </p>
+    </form>
+
+    <p id="mensaje" role="status"></p>
+  </div>
+
+  <script src="../JS/olvideContrasena.js?v=1"></script>
+</body>
+</html>
