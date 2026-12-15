@@ -14,7 +14,7 @@ document.getElementById("formVehiculo").addEventListener("submit", async functio
       });
 
       try {
-        const res = await fetch("/solicitarRegistro", {
+        const res = await fetch("/api/vehiculos/vehiculo", {
           method: "POST",
           credentials: "include", 
           headers: {
