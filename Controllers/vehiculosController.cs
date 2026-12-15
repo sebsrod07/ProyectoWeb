@@ -38,6 +38,10 @@ public class vehiculosController : ControllerBase
             ).FirstOrDefaultAsync();
             if (string.IsNullOrEmpty(CURP))
                 throw new Exception("EL CURP NO EXISTE");
+            if(dbD.Vehiculos.Where(v=>v.CurppropietarioVehiculo==CURP && v.EstatusVehiculo=="ALTA").ToList().Count()>=3)
+            {
+                return BadRequest("Alcanzaste el limite de vehiculos registrados permitidos");
+            }
             await dbD.Database.ExecuteSqlInterpolatedAsync(
                 @$"EXEC ingresarSolicitudVehiculo
                     {V.PlacaVehiculo},
